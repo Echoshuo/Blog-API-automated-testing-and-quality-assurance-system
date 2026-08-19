@@ -9,7 +9,6 @@ import javax.validation.ConstraintValidator;
 import javax.validation.ConstraintValidatorContext;
 import javax.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -18,16 +17,12 @@ import org.springframework.validation.annotation.Validated;
 @Validated
 public class UserService {
   private UserRepository userRepository;
-  private String defaultImage;
   private PasswordEncoder passwordEncoder;
 
   @Autowired
   public UserService(
-      UserRepository userRepository,
-      @Value("${image.default}") String defaultImage,
-      PasswordEncoder passwordEncoder) {
+      UserRepository userRepository, PasswordEncoder passwordEncoder) {
     this.userRepository = userRepository;
-    this.defaultImage = defaultImage;
     this.passwordEncoder = passwordEncoder;
   }
 
@@ -38,7 +33,7 @@ public class UserService {
             registerParam.getUsername(),
             passwordEncoder.encode(registerParam.getPassword()),
             "",
-            defaultImage);
+            "");
     userRepository.save(user);
     return user;
   }

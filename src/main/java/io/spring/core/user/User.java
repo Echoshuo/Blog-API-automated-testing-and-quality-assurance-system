@@ -39,11 +39,11 @@ public class User {
       this.password = password;
     }
 
-    if (!Util.isEmpty(bio)) {
+    if (bio != null) {
       this.bio = bio;
     }
 
-    if (!Util.isEmpty(image)) {
+    if (image != null) {
       this.image = image;
     }
   }
