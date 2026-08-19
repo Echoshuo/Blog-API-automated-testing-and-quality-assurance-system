@@ -92,6 +92,11 @@ Please fork and PR to improve the project.
   覆盖「注册 → 登录 → 发文 → 详情 → 点赞 → 评论」全链路，以及非法分页参数兜底。
 - 通过 E2E 发现并修复缺陷：`POST /articles` 请求体不传 `tagList` 时，`new HashSet<>(null)` 触发 NPE 返回 500；
   修复为 DTO 默认空列表 + 构造器空值保护（`NewArticleParam` / `Article`），并新增回归测试。
+- 与 Vue 前端官方 Playwright E2E 套件联调时，反查出并修复 3 个后端缺陷：
+  ① 注册强制写默认头像违反 null 语义（`UserService` 不再注入默认头像）；
+  ② `User.update`/`UserMapper.xml` 无法清空 bio/image（改为允许空串）；
+  ③ 更新文章接口不支持 `tagList`，编辑无法清空标签（`UpdateArticleParam`/`Article.update`/
+  `MyBatisArticleRepository`/`ArticleMapper` 补齐标签替换）。详见前端仓库 `docs/qa-report.md`。
 
 ### 2. 覆盖率门禁（JaCoCo）
 
