@@ -53,6 +53,11 @@ public class Article {
   }
 
   public void update(String title, String description, String body) {
+    update(title, description, body, null);
+  }
+
+  public void update(
+      String title, String description, String body, List<String> tagList) {
     if (!Util.isEmpty(title)) {
       this.title = title;
       this.slug = toSlug(title);
@@ -64,6 +69,10 @@ public class Article {
     }
     if (!Util.isEmpty(body)) {
       this.body = body;
+      this.updatedAt = new DateTime();
+    }
+    if (tagList != null) {
+      this.tags = tagList.stream().map(Tag::new).collect(toList());
       this.updatedAt = new DateTime();
     }
   }

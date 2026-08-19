@@ -19,6 +19,9 @@
     <insert id="insertArticleTagRelation">
         insert into article_tags (article_id, tag_id) values(#{articleId}, #{tagId})
     </insert>
+    <delete id="deleteArticleTags">
+        delete from article_tags where article_id = #{articleId}
+    </delete>
     <update id="update">
         update articles
           <set>

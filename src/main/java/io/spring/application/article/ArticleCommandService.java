@@ -31,7 +31,8 @@ public class ArticleCommandService {
     article.update(
         updateArticleParam.getTitle(),
         updateArticleParam.getDescription(),
-        updateArticleParam.getBody());
+        updateArticleParam.getBody(),
+        updateArticleParam.getTagList());
     articleRepository.save(article);
     return article;
   }

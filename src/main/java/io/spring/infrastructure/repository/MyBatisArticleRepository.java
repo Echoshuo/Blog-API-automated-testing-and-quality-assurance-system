@@ -23,10 +23,17 @@ public class MyBatisArticleRepository implements ArticleRepository {
       createNew(article);
     } else {
       articleMapper.update(article);
+      articleMapper.deleteArticleTags(article.getId());
+      bindTags(article);
     }
   }
 
   private void createNew(Article article) {
+    bindTags(article);
+    articleMapper.insert(article);
+  }
+
+  private void bindTags(Article article) {
     for (Tag tag : article.getTags()) {
       Tag targetTag =
           Optional.ofNullable(articleMapper.findTag(tag.getName()))
@@ -37,7 +44,6 @@ public class MyBatisArticleRepository implements ArticleRepository {
                   });
       articleMapper.insertArticleTagRelation(article.getId(), targetTag.getId());
     }
-    articleMapper.insert(article);
   }
 
   @Override
